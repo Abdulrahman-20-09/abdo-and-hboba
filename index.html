@@ -26,6 +26,14 @@ h1{font-size:clamp(1.8rem,6vw,3.4rem);font-weight:800;margin-bottom:8px;backgrou
 #done{display:none}
 .confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.story{margin-top:34px}
+.story h2{font-size:clamp(1.3rem,4.5vw,1.9rem);font-weight:800;color:#c0488a;margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.sc{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.12));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:18px 12px;box-shadow:0 10px 30px rgba(190,110,170,.25),inset 0 1.5px 1px rgba(255,255,255,.95)}
+.sc .t{font-weight:600;font-size:1.05rem;color:#7a3b69}
+.sc .d{font-weight:800;font-size:1.4rem;color:#d6478f;display:block;margin:4px 0}
+.sc .ago{font-size:.95rem;color:#8b6bb8}
 </style>
 </head>
 <body>
@@ -36,6 +44,8 @@ h1{font-size:clamp(1.8rem,6vw,3.4rem);font-weight:800;margin-bottom:8px;backgrou
   <h1>باقي على خطوبة عبدالرحمن وحبوبه 💕</h1>
   <p class="sub">١ يوليو ٢٠٢٩</p>
   <div id="timer" class="cards"></div>
+  <div class="story"><h2>قصتنا 💗</h2><div class="sgrid" id="story"></div></div>
+  <div style="height:70px"></div>
   <div id="done"><h1>🎉 مبروك الخطوبة 🎉</h1></div>
 </div>
 <div class="foot">عبدالرحمن بيحب حبوبه اوي 💗</div>
@@ -73,6 +83,11 @@ function finish(){
     if(!c.textContent){c.style.width='10px';c.style.height='14px';c.style.background=cols[Math.random()*4|0]}
     c.style.left=Math.random()*100+'vw';c.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)},120);
 }
+const events=[['اتعرفنا','2026-07-17','١٧ يوليو ٢٠٢٦'],['أول مرة قالتلي بحبك','2026-07-25','٢٥ يوليو ٢٠٢٦'],['أول مرة قولتلها بحبك','2026-11-18','١٨ نوفمبر ٢٠٢٦']];
+const sg=document.getElementById('story');
+events.forEach(e=>{const c=document.createElement('div');c.className='sc';c.innerHTML='<span class="t">'+e[0]+'</span><span class="d">'+e[2]+'</span><span class="ago"></span>';sg.appendChild(c);e.push(c.querySelector('.ago'))});
+function story(){const now=Date.now();events.forEach(e=>{const d=Math.floor((now-new Date(e[1]+'T00:00:00+02:00'))/864e5);e[3].textContent='من '+d+' يوم'})}
+story();setInterval(story,60000);
 const iv=setInterval(tick,1000);tick();
 </script>
 </body>
