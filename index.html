@@ -89,7 +89,7 @@ function finish(){
   setInterval(()=>{const c=document.createElement('div');c.className='confetti';c.style.width='10px';c.style.height='14px';c.style.borderRadius='3px';c.style.background=cols[Math.random()*4|0];
     c.style.left=Math.random()*100+'vw';c.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6500)},120);
 }
-const events=[['اتعرفنا','2026-07-17T01:38:00+03:00','١٧ يوليو ٢٠٢٦','الساعة ١:٣٨ ص'],['أول مرة قولتلها بحبك','2026-11-18T17:56:00+02:00','١٨ نوفمبر ٢٠٢٦','الساعة ٥:٥٦ م'],['أول مرة قالتلي بحبك','2026-11-25T00:54:00+02:00','٢٥ نوفمبر ٢٠٢٦','الساعة ١٢:٥٤ ص']];
+const events=[['اتعرفنا','2026-07-16T01:38:00+03:00','١٦ يوليو ٢٠٢٦','الساعة ١:٣٨ ص'],['أول مرة قولتلها بحبك','2026-11-18T17:56:00+02:00','١٨ نوفمبر ٢٠٢٦','الساعة ٥:٥٦ م'],['أول مرة قالتلي بحبك','2026-11-25T00:54:00+02:00','٢٥ نوفمبر ٢٠٢٦','الساعة ١٢:٥٤ ص']];
 const sg=document.getElementById('story');
 const ul=['يوم','ساعة','دقيقة','ثانية'];
 events.forEach(e=>{const c=document.createElement('div');c.className='sc';c.innerHTML='<span class="t">'+e[0]+'</span><span class="d">'+e[2]+'</span>'+(e[3]?'<span class="tm">'+e[3]+'</span>':'')+'<div class="up">'+ul.map(u=>'<div class="u"><b>0</b><i>'+u+'</i></div>').join('')+'</div>';sg.appendChild(c);e[4]=([...c.querySelectorAll('.u b')])});
