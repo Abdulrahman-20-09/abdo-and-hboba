@@ -51,6 +51,7 @@ h1{font-size:clamp(1.8rem,6vw,3.4rem);font-weight:800;margin-bottom:10px;letter-
   <h1>باقي على خطوبة عبدالرحمن وحبوبه</h1>
   <p class="sub">١ يوليو ٢٠٢٩ · الأحد · الساعة ٩:٣٠ مساءً</p>
   <div id="timer" class="cards"></div>
+  <div class="story" style="margin-top:24px"><div class="sgrid" id="shabka"></div></div>
   <div class="story"><h2>قصتنا</h2><div class="sgrid" id="story"></div></div>
   <div style="height:70px"></div>
   <div id="done"><h1>مبروك الخطوبة</h1></div>
@@ -94,6 +95,9 @@ const sg=document.getElementById('story');
 const ul=['يوم','ساعة','دقيقة','ثانية'];
 events.forEach(e=>{const c=document.createElement('div');c.className='sc';c.innerHTML='<span class="t">'+e[0]+'</span><span class="d">'+e[2]+'</span>'+(e[3]?'<span class="tm">'+e[3]+'</span>':'')+'<div class="up">'+ul.map(u=>'<div class="u"><b>0</b><i>'+u+'</i></div>').join('')+'</div>';sg.appendChild(c);e[4]=([...c.querySelectorAll('.u b')])});
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const shabkaTarget=new Date('2029-07-08T22:30:00+03:00');
+const shabka=document.createElement('div');shabka.className='sc';shabka.innerHTML='<span class="t">عداد الشبكة</span><span class="d">٨ يوليو ٢٠٢٩ · الأحد</span><span class="tm">الساعة ١٠:٣٠ مساءً</span><div class="up">'+ul.map(u=>'<div class="u"><b>٠</b><i>'+u+'</i></div>').join('')+'</div>';document.getElementById('shabka').appendChild(shabka);
+const shabkaNums=[...shabka.querySelectorAll('.u b')];function shabkaTick(){let ms=Math.max(0,shabkaTarget-Date.now());const d=Math.floor(ms/864e5);ms%=864e5;const h=Math.floor(ms/36e5);ms%=36e5;const m=Math.floor(ms/6e4);ms%=6e4;[d,h,m,Math.floor(ms/1000)].forEach((v,i)=>shabkaNums[i].textContent=ar(v))}shabkaTick();setInterval(shabkaTick,1000);
 function story(){const now=Date.now();events.forEach(e=>{let ms=Math.max(0,now-new Date(e[1]));const d=Math.floor(ms/864e5);ms%=864e5;const h=Math.floor(ms/36e5);ms%=36e5;const m=Math.floor(ms/6e4);ms%=6e4;[d,h,m,Math.floor(ms/1000)].forEach((v,i)=>{e[4][i].textContent=ar(v)})})}
 story();setInterval(story,1000);
 const iv=setInterval(tick,1000);tick();
