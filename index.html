@@ -103,8 +103,10 @@ if(callCard){
   sg.replaceChild(callWrap,callCard);callWrap.appendChild(callCard);
   const callNote=document.createElement('div');callNote.className='note-box';callNote.textContent='أول مكالمة كاملة · ٩ ديسمبر ٢٠٢٦ · الساعة ١٢:٥٨ ص';callNote.hidden=true;
   callWrap.appendChild(callNote);
+  const call2Note=document.createElement('div');call2Note.className='note-box';call2Note.textContent='المكالمة التانية · ١٠ ديسمبر ٢٠٢٦ · الساعة ١٢:٢٤ ص · مدتها ساعتين';call2Note.hidden=true;
+  callWrap.appendChild(call2Note);
   callCard.classList.add('tap');callCard.setAttribute('role','button');callCard.setAttribute('tabindex','0');callCard.setAttribute('aria-expanded','false');
-  function toggleCallNote(){callNote.hidden=!callNote.hidden;callCard.setAttribute('aria-expanded',String(!callNote.hidden))}
+  function toggleCallNote(){const show=callNote.hidden;callNote.hidden=!show;call2Note.hidden=!show;callCard.setAttribute('aria-expanded',String(show))}
   callCard.addEventListener('click',toggleCallNote);
   callCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCallNote()}});
 }
